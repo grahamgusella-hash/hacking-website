@@ -1,4 +1,19 @@
-# HEX//LAB — Cybersecurity Training Console
+# HEX//LAB
+
+## Vercel deployment
+Import this repository into Vercel as an Other/static project. The included vercel.json and api/lab.js configure the serverless training endpoint. No Python server is needed.
+
+From Kali, substitute your own deployment domain:
+```sh
+curl -i https://YOUR-DEPLOYMENT.vercel.app/api/lab
+curl -i https://YOUR-DEPLOYMENT.vercel.app/api/lab?mode=challenge
+```
+The JSON response contains a request ID, timestamp, status and outcome. Find the matching request ID under Vercel Runtime Logs to confirm the request reached the function. A 200 verifies connectivity, not exploitation. The controlled marker challenge reports 403 when its marker is absent. No persistent event database is configured, so use Vercel logs for server-side monitoring.
+
+The browser simulator remains available at the home page. Its password prompt is a client-side gate, not production authentication. Do not expose intentionally vulnerable services publicly.
+
+---
+
 
 ## Live Kali VM lab (new)
 Run on your host PC or a separate training VM using Python 3.8 or later. Keep the host and Kali on an isolated host-only virtual network. Do not use bridged networking, port forwarding, or public hosting for this lab.

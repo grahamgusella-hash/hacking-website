@@ -1,5 +1,21 @@
 # HEX//LAB — Cybersecurity Training Console
 
+## Live Kali VM lab (new)
+Run on your host PC or a separate training VM using Python 3.8 or later. Keep the host and Kali on an isolated host-only virtual network. Do not use bridged networking, port forwarding, or public hosting for this lab.
+
+1. Download this repository and extract it.
+2. Open a terminal in the extracted folder.
+3. Run `python server.py` to test locally, or `python server.py --bind YOUR_HOST_ONLY_IPV4` to accept requests on your isolated virtual adapter. Replace the placeholder with its actual IP address.
+4. Open `http://YOUR_HOST_ONLY_IPV4:8080/` on the host, or `http://127.0.0.1:8080/` for loopback mode. Unlock with the configured password (NVME).
+5. From Kali, use the curl examples shown on the monitor. The live terminal updates every 1.5 seconds.
+
+Results are actual HTTP responses: health (200), protected endpoint (401 without session), and custom training marker challenge (200 for correct marker, 403 otherwise). These verify connectivity and the defined controls, not exploitation of a vulnerability. The older browser simulator remains at /simulator. No arbitrary shell execution, external scanning, or actual sensitive data are provided.
+
+The shared training password and HTTP transport are appropriate only for a disposable private lab, not production authentication. Never reuse a real password here.
+
+## Original browser simulator
+
+
 A browser-based simulated security lab with an interactive terminal and four educational challenges.
 
 ## Run the website
